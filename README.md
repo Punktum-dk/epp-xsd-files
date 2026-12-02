@@ -120,7 +120,7 @@ Run the checks with `prove t/runtests.t` or `.github/actions/xmllint/entrypoint.
 Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two scripts help keep them in step:
 
 - `bin/convert-example.pl --to v5 xml/v4/file.xml > xml/v5/file.xml` converts an example between the `dkhm` 4.5 extensions and the `dotdk` 5.0 extensions (`--to v4` the other way)
-- `bin/import-spec-examples.pl` copies the examples it lists from the [EPP service specification][DKHMEPPSPEC] (`../epp-service-specification`, `origin/master` by default) into `xml/rfc` and `xml/v4`, and converts the v4 ones to `xml/v5`
+- `bin/import-spec-examples.pl` copies the examples it lists from the [EPP service specification][DKHMEPPSPEC] (`../epp-service-specification`, `origin/master` by default) into `xml/rfc` and `xml/v4`, and converts the v4 ones to `xml/v5` (except the ones with `domainAdvisory`, whose v5 examples are kept by hand)
 
 <a id="xsd-history"></a>
 ## XSD History
@@ -133,21 +133,27 @@ Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two script
 - The names are `dotdk` and not `dkhm`, so the namespaces are `urn:dotdk:params:xml:ns:dotdk-contact-5.0` and so on. 4.x is unchanged.
 - Examples are in `xml/v5`, and the ones in `xml/v5/fail` must be rejected by the XSD. [`xml/v5/fail/README.md`](xml/v5/fail/README.md) describes why each of them must fail.
 - Contact (`dotdk-contact-5.0`):
-  - Adding `dotdk-contact:updateAddress` in `infData` (EPP-1944), with the attributes `status` (`pending`, `completed` or `expired`) and `expDate`. It replaces the 4.6 draft `update_address`.
-  - Adding `dotdk-contact:publicStatus` in `infData` (EPP-1957), with `publicAddress`, `publicPhone` and `publicEmail`.
-  - Moved from 4.5 into the wrappers `create`, `update` and `infData`: `userType`, `ean`, `cvr`, `pNumber`, `mobilePhone`, `secondaryEmail`, `management`, `soleProprietorship`, `contactValidated` and `contactVerification`. The names are camel case, attributes are `expDate`, and the legacy `userType` values `C`, `P`, `A` and `I` are gone.
-  - `mobilePhone` has no `x` attribute (PM-714 is undecided for `voice` and `fax`, which belong to RFC 5733).
-- Domain (`dotdk-domain-5.0`), with the wrappers `create`, `transfer`, `update`, `creData` and `infData`:
-  - `orderConfirmationToken` is required in `create` and in the new `transfer` wrapper (PM-1481). The XSD cannot require the wrapper itself, so the service must reject a command without it.
-  - `orderConfirmationToken` is optional in `update`, and the service requires it when the registrant changes, as in 4.x. The token says that the registrant has accepted the terms. See `xml/v5/update_domain_change_registrant_with_token.xml`.
-  - Moved from 4.5: `orderConfirmationToken`, `autoRenew`, `vid`, `registrantValidated`, `domainAdvisory`, `trackingNo`, `authInfo` (attribute `expdate` is now `expDate`) and `riskAssessment` (values are now lower camel case).
-  - Adding `suspensionDate` in `infData` (PM-1633) and `waitingListCount` in `infData` (EPP-1688).
-  - Adding `riskAssessment` in `creData` (PM-1364), so the create response no longer needs a poll message for it.
+  - Adding `dotdk-contact:updateAddress` in `infData`, with the attributes `status` (`pending`, `completed` or `expired`) and `expDate`. It replaces the 4.6 draft `update_address`.
+  - Adding `dotdk-contact:publicStatus` in `infData`, with `publicAddress`, `publicPhone` and `publicEmail`.
+  - Moved from 4.5 into the wrappers `create`, `update` and `infData`: `mobilePhone`, `secondaryEmail`, `management`, `contactValidated` and `contactVerification`. The names are camel case, attributes are `expDate`, and the legacy `userType` values `C`, `P`, `A` and `I` are gone.
+  - `userType` is replaced by a choice of one element named after the type: `individual`, `company`, `publicOrganization` or `association`. `create` and `infData` require one of them. `update` allows `company`, `publicOrganization` and `association`, and not `individual`, as the type of an individual cannot change.
+  - `company`, `publicOrganization` and `association` share `organizationType` with the optional elements `cvr`, `pNumber`, `ean` and `soleProprietorship`. `individual` has none, so a sole proprietorship is a `company` with `soleProprietorship` set to `true`. `cvr`, `pNumber` and `ean` can be changed in `update`.
+  - `ean` must be 13 digits starting with `57`, and `pNumber` 10 digits starting with `1`.
+  - `contactVerification` in `create` and `update` has no `status`, `responsible` or `expDate` attributes, as only the server sets them. They are in `infData`.
+  - `mobilePhone` has no `x` attribute (`voice` and `fax` belong to RFC 5733 and are undecided).
+- Domain (`dotdk-domain-5.0`), with the wrappers `create`, `update`, `creData` and `infData`. There is no `transfer` wrapper, so a transfer uses only the RFC 5731 elements and `authInfo`:
+  - `orderConfirmationToken` is required in `create`. It is optional in `update`, and the service requires it when the registrant changes, as in 4.x. The token says that the registrant has accepted the terms. See `xml/v5/update_domain_change_registrant_with_token.xml`.
+  - Moved from 4.5: `orderConfirmationToken`, `autoRenew`, `registrantValidated`, `trackingNo`, `authInfo` (attribute `expdate` is now `expDate`) and `riskAssessment` (values are now lower camel case).
+  - `vid` is only in `infData`, not in `create` and `update`.
+  - Adding `registrantValidated` in `creData`, `suspensionDate` and `waitingListCount` in `infData`, and `riskAssessment` in `creData`, so the create response no longer needs a poll message for it.
+  - `domainAdvisory` is gone. Adding `deletionDate` and `waitingListOffer` in `infData` instead. `waitingListOffer` is empty, and its required `expDate` attribute is when the offer ends. The order is `suspensionDate`, `deletionDate`, `waitingListOffer` and `waitingListCount`.
+  - `infData` has at most one `authInfo` for each `op`, and at most 2 in total.
   - Booleans are `xs:boolean`, so `true`, `false`, `1` and `0` are valid.
+- Required text elements and `authInfo` may not be empty.
 - Host (`dotdk-host-5.0`): `requestedNsAdmin` in `create` and `update`.
 - Login Security Extension [RFC:8807] (`loginSec-1.0.xsd`) is included, so a client can send a password longer than 16 characters in `loginSec:pw` and `loginSec:newPW` with the constant `[LOGIN-SECURITY]` in `pw` and `newPW`. The server announces it with the `extURI` `urn:ietf:params:xml:ns:epp:loginSec-1.0`.
-- The `pwType` change in `epp-1.0.xsd` from 4.x (see 2.1) is rolled back to [RFC:5730] (6 to 16 characters).
-- Removed: the `withdraw` command, and (pending confirmation in PM-1621, PM-1480 and PM-1481) `domain_confirmed`, `url`, `authInfoExDate` and `delDate`.
+- The `pwType` change in `epp-1.0.xsd` from 4.x (see 2.1) is rolled back to [RFC:5730] (6 to 16 characters). `epp-1.0.xsd` is shared with 4.x, so `pwType` allows the same values in both. The database enforces a minimum of 8 characters, which the XSD cannot express without changing 4.x.
+- Removed: the `withdraw` command, `domain_confirmed`, `url`, `authInfoExDate`, `delDate` and `contact`.
 
 <a id="45"></a>
 ### 4.5

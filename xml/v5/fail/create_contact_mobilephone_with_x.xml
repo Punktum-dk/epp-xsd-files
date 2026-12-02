@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Expected error: attribute 'x': The attribute 'x' is not allowed -->
 <!-- Rejected by the XSD: dotdk-contact:mobilePhone has no x attribute (v4 mobilephone is a contact:e164Type). Converted from a valid v4 example. -->
 <epp xmlns="urn:ietf:params:xml:ns:epp-1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ietf:params:xml:ns:epp-1.0 epp-1.0.xsd">
   <command>
@@ -24,11 +25,10 @@
     </create>
     <extension>
       <dotdk-contact:create xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0">
-        <dotdk-contact:userType>individual</dotdk-contact:userType>
+        <dotdk-contact:individual/>
         <dotdk-contact:mobilePhone x="1234">+45.12345678</dotdk-contact:mobilePhone>
         <dotdk-contact:secondaryEmail>second@example.dk</dotdk-contact:secondaryEmail>
         <dotdk-contact:management>registrar</dotdk-contact:management>
-        <dotdk-contact:soleProprietorship>true</dotdk-contact:soleProprietorship>
         <dotdk-contact:contactVerification>
           <dotdk-contact:responsible>registrar</dotdk-contact:responsible>
           <dotdk-contact:verifiedId>true</dotdk-contact:verifiedId>

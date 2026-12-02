@@ -34,10 +34,11 @@
     </resData>
     <extension>
       <dotdk-contact:infData xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0">
-        <dotdk-contact:userType>company</dotdk-contact:userType>
-        <dotdk-contact:cvr>24210375</dotdk-contact:cvr>
+        <dotdk-contact:company>
+          <dotdk-contact:cvr>24210375</dotdk-contact:cvr>
+          <dotdk-contact:soleProprietorship>false</dotdk-contact:soleProprietorship>
+        </dotdk-contact:company>
         <dotdk-contact:mobilePhone>+45.22777004</dotdk-contact:mobilePhone>
-        <dotdk-contact:soleProprietorship>false</dotdk-contact:soleProprietorship>
         <dotdk-contact:contactValidated>false</dotdk-contact:contactValidated>
         <dotdk-contact:contactVerification>
           <dotdk-contact:responsible>registry</dotdk-contact:responsible>

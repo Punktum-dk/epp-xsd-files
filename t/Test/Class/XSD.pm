@@ -62,7 +62,18 @@ sub test_xml_xsd {
         ($valid, $message) = (0, $error);
     }
 
-    $valid = ! $valid   if $should_fail;
+    if ($should_fail) {
+        # The file must name the error it is rejected for, and the validator must report it.
+        my($expected) = do { open(my $fh, '<', $xml_file) or die "$xml_file: $!"; local $/; <$fh> } =~ /<!--\s*Expected error:\s*(.+?)\s*-->/s;
+        if (!defined $expected) {
+            ok(0, sprintf('%s: missing "<!-- Expected error: ... -->" comment', $test));
+        }
+        else {
+            ok(!$valid && index($message, $expected) >= 0,
+               sprintf('%s: expected error "%s", got: %s', $test, $expected, $valid ? 'file validates' : $message));
+        }
+        return;
+    }
 
     ok($valid, sprintf('%s: %s', $test, $message));
 }

@@ -29,7 +29,7 @@
     </resData>
     <extension>
       <dotdk-contact:infData xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0">
-        <dotdk-contact:userType>individual</dotdk-contact:userType>
+        <dotdk-contact:individual/>
         <dotdk-contact:contactValidated>true</dotdk-contact:contactValidated>
         <dotdk-contact:contactVerification>
           <dotdk-contact:responsible>registrar</dotdk-contact:responsible>

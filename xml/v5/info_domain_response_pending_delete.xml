@@ -32,7 +32,7 @@
         <dotdk-domain:registrantValidated>true</dotdk-domain:registrantValidated>
         <dotdk-domain:autoRenew>true</dotdk-domain:autoRenew>
         <dotdk-domain:vid>false</dotdk-domain:vid>
-        <dotdk-domain:domainAdvisory advisory="pendingDeletionDate" date="2027-03-12T23:00:00.0Z" domain="eksempel.dk"/>
+        <dotdk-domain:deletionDate>2027-03-12T23:00:00.0Z</dotdk-domain:deletionDate>
       </dotdk-domain:infData>
     </extension>
     <trID>

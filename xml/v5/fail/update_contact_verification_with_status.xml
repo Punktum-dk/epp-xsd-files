@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Rejected by the XSD: pNumber is only allowed in dotdk-contact:create and infData, not in update. Converted from a valid v4 example. -->
+<!-- Expected error: attribute 'status': The attribute 'status' is not allowed -->
 <epp xmlns="urn:ietf:params:xml:ns:epp-1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ietf:params:xml:ns:epp-1.0 epp-1.0.xsd">
   <command>
     <update>
@@ -10,9 +10,9 @@
     </update>
     <extension>
       <dotdk-contact:update xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0">
-        <dotdk-contact:userType>individual</dotdk-contact:userType>
-        <dotdk-contact:ean>5798000000001</dotdk-contact:ean>
-        <dotdk-contact:pNumber>1234567890</dotdk-contact:pNumber>
+        <dotdk-contact:company>
+          <dotdk-contact:ean>5798000000001</dotdk-contact:ean>
+        </dotdk-contact:company>
         <dotdk-contact:contactVerification>
           <dotdk-contact:responsible>registrar</dotdk-contact:responsible>
           <dotdk-contact:verifiedId>true</dotdk-contact:verifiedId>

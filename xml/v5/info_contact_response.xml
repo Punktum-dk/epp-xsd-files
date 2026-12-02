@@ -25,8 +25,9 @@
         <contact:crDate>2024-05-10T12:54:07.0Z</contact:crDate>  </contact:infData>    </resData>
     <extension>
       <dotdk-contact:infData xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0">
-        <dotdk-contact:userType>individual</dotdk-contact:userType>
-        <dotdk-contact:soleProprietorship>false</dotdk-contact:soleProprietorship>
+        <dotdk-contact:company>
+          <dotdk-contact:soleProprietorship>false</dotdk-contact:soleProprietorship>
+        </dotdk-contact:company>
         <dotdk-contact:contactValidated>true</dotdk-contact:contactValidated>
         <dotdk-contact:contactVerification>
           <dotdk-contact:responsible>registrar</dotdk-contact:responsible>

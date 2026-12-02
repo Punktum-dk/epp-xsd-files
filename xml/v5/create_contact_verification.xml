@@ -23,8 +23,9 @@
     </create>
     <extension>
       <dotdk-contact:create xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0">
-        <dotdk-contact:userType>individual</dotdk-contact:userType>
-        <dotdk-contact:soleProprietorship>true</dotdk-contact:soleProprietorship>
+        <dotdk-contact:company>
+          <dotdk-contact:soleProprietorship>true</dotdk-contact:soleProprietorship>
+        </dotdk-contact:company>
         <dotdk-contact:contactVerification>
           <dotdk-contact:responsible>registrar</dotdk-contact:responsible>
           <dotdk-contact:verifiedId>true</dotdk-contact:verifiedId>

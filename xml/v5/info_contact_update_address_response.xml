@@ -23,7 +23,7 @@
         <contact:clID>XXX-XXXXXX</contact:clID>
         <contact:crID>USER321-DK</contact:crID>
         <contact:crDate>2024-05-10T12:54:07.0Z</contact:crDate>  </contact:infData>    </resData>
-    <extension><dotdk-contact:infData xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0"><dotdk-contact:updateAddress status="pending" expDate="2026-03-27T22:59:59.0Z"/><dotdk-contact:publicStatus>
+    <extension><dotdk-contact:infData xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0"><dotdk-contact:individual/><dotdk-contact:updateAddress status="pending" expDate="2026-03-27T22:59:59.0Z"/><dotdk-contact:publicStatus>
         <dotdk-contact:publicAddress>true</dotdk-contact:publicAddress>
         <dotdk-contact:publicPhone>false</dotdk-contact:publicPhone>
         <dotdk-contact:publicEmail>false</dotdk-contact:publicEmail>

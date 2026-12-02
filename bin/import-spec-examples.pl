@@ -56,8 +56,14 @@ my @examples = (
     'v4/poll_domain_suspended.xml'              => [poll => qr/has been suspended, as the domain was cancelled/],
 );
 
-# v4 examples without a v5 counterpart (none at the moment)
-my %v4_only = map { $_ => 1 } qw();
+# v4 examples that cannot be converted to v5 because they use dkhm:domainAdvisory, which 5.0 replaces
+# with deletionDate and waitingListOffer in dotdk-domain:infData. Their v5 examples are kept by hand.
+my %v4_only = map { $_ => 1 } qw(
+    v4/info_domain_response_domain_advisory.xml
+    v4/info_domain_response_pending_delete.xml
+    v4/poll_domain_deleted.xml
+    v4/poll_domain_suspended.xml
+);
 
 my @readme = blocks('README.md');
 my @poll   = blocks('Poll-Message-Reference-Guide.md');

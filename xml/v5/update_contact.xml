@@ -10,14 +10,15 @@
     </update>
     <extension>
       <dotdk-contact:update xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0">
-        <dotdk-contact:userType>individual</dotdk-contact:userType>
-        <dotdk-contact:ean>5798000000001</dotdk-contact:ean>
+        <dotdk-contact:company>
+          <dotdk-contact:ean>5798000000001</dotdk-contact:ean>
+        </dotdk-contact:company>
         <dotdk-contact:contactVerification>
           <dotdk-contact:responsible>registrar</dotdk-contact:responsible>
           <dotdk-contact:verifiedId>true</dotdk-contact:verifiedId>
           <dotdk-contact:verifiedEmail>true</dotdk-contact:verifiedEmail>
-          <dotdk-contact:confirmEmail expDate="2026-01-14T08:00:00Z">em@il.tld</dotdk-contact:confirmEmail>
-          <dotdk-contact:confirmSecondaryEmail expDate="2025-11-28T22:59:59.0Z" responsible="registry" status="pending">test</dotdk-contact:confirmSecondaryEmail>
+          <dotdk-contact:confirmEmail>em@il.tld</dotdk-contact:confirmEmail>
+          <dotdk-contact:confirmSecondaryEmail>test</dotdk-contact:confirmSecondaryEmail>
         </dotdk-contact:contactVerification>
       </dotdk-contact:update>
     </extension>

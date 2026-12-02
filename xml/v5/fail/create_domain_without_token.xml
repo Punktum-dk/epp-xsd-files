@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Expected error: autoRenew': This element is not expected -->
 <!-- Rejected by the XSD: orderConfirmationToken is required in dotdk-domain:create, it is optional in v4. Converted from a valid v4 example. -->
 <epp xmlns="urn:ietf:params:xml:ns:epp-1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ietf:params:xml:ns:epp-1.0 epp-1.0.xsd">
   <command>

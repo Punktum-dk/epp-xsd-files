@@ -36,7 +36,7 @@
         <dotdk-domain:registrantValidated>true</dotdk-domain:registrantValidated>
         <dotdk-domain:autoRenew>true</dotdk-domain:autoRenew>
         <dotdk-domain:vid>false</dotdk-domain:vid>
-        <dotdk-domain:domainAdvisory domain="test.dk" advisory="pendingDeletionDate" date="2026-03-18T22:00:00.0Z"/>
+        <dotdk-domain:deletionDate>2026-03-18T22:00:00.0Z</dotdk-domain:deletionDate>
       </dotdk-domain:infData>
       <secDNS:infData xmlns:secDNS="urn:ietf:params:xml:ns:secDNS-1.1">
         <secDNS:dsData>

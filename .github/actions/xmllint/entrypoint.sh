@@ -66,8 +66,16 @@ for file in xml/**/*.xml; do
         fi
     fi
     if [[ "$file" == */fail/* ]]; then
-        if xmllint --noout --schema "$SCHEMA" "$file" > /dev/null 2>&1; then
+        expected=$(sed -n 's/.*<!-- *Expected error: *\(.*[^ ]\) *-->.*/\1/p' "$file" | head -n 1)
+        if [[ -z "$expected" ]]; then
+            echo "$file has no <!-- Expected error: ... --> comment"
+            EXITCODE=1
+        elif output=$(xmllint --noout --schema "$SCHEMA" "$file" 2>&1); then
             echo "$file validates but is expected to fail"
+            EXITCODE=1
+        elif ! grep -qF -- "$expected" <<< "$output"; then
+            echo "$file is rejected, but not with the expected error: $expected"
+            echo "$output" | head -n 3
             EXITCODE=1
         fi
     else

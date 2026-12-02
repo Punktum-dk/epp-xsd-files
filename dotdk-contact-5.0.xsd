@@ -11,94 +11,132 @@
   <element name="update" type="dotdk-contact:updateType"/>
   <!-- Response extension to contact:info (RFC 5733 section 3.1.2). -->
   <element name="infData" type="dotdk-contact:infDataType"/>
+  <!--
+    The element that names the type of the contact (individual, company, publicOrganization or association)
+    carries the details that only apply to that type. An individual has none.
+  -->
   <complexType name="createType">
     <sequence>
-      <element name="userType" type="dotdk-contact:userType" minOccurs="0"/>
-      <element name="ean" type="dotdk-contact:eanType" minOccurs="0"/>
-      <element name="cvr" type="dotdk-contact:cvrType" minOccurs="0"/>
-      <element name="pNumber" type="dotdk-contact:pNumberType" minOccurs="0"/>
+      <choice>
+        <element name="individual" type="dotdk-contact:individualType"/>
+        <element name="company" type="dotdk-contact:organizationType"/>
+        <element name="publicOrganization" type="dotdk-contact:organizationType"/>
+        <element name="association" type="dotdk-contact:organizationType"/>
+      </choice>
       <element name="mobilePhone" type="contact:e164StringType" minOccurs="0"/>
       <element name="secondaryEmail" type="eppcom:minTokenType" minOccurs="0"/>
       <element name="management" type="dotdk-contact:managementType" minOccurs="0"/>
-      <element name="soleProprietorship" type="boolean" minOccurs="0"/>
       <element name="contactVerification" type="dotdk-contact:contactVerificationType" minOccurs="0"/>
     </sequence>
   </complexType>
+
+  <!--
+    The type of a contact cannot be changed, so update has no individual. To change the details of an
+    organization, send the element for its existing type.
+  -->
   <complexType name="updateType">
     <sequence>
-      <element name="userType" type="dotdk-contact:userType" minOccurs="0"/>
-      <element name="ean" type="dotdk-contact:eanType" minOccurs="0"/>
-      <element name="cvr" type="dotdk-contact:cvrType" minOccurs="0"/>
+      <choice minOccurs="0">
+        <element name="company" type="dotdk-contact:organizationType"/>
+        <element name="publicOrganization" type="dotdk-contact:organizationType"/>
+        <element name="association" type="dotdk-contact:organizationType"/>
+      </choice>
       <element name="mobilePhone" type="contact:e164StringType" minOccurs="0"/>
       <element name="secondaryEmail" type="eppcom:minTokenType" minOccurs="0"/>
-      <element name="soleProprietorship" type="boolean" minOccurs="0"/>
       <element name="contactVerification" type="dotdk-contact:contactVerificationType" minOccurs="0"/>
     </sequence>
   </complexType>
+
   <complexType name="infDataType">
     <sequence>
-      <element name="userType" type="dotdk-contact:userType" minOccurs="0"/>
-      <element name="ean" type="dotdk-contact:eanType" minOccurs="0"/>
-      <element name="cvr" type="dotdk-contact:cvrType" minOccurs="0"/>
-      <element name="pNumber" type="dotdk-contact:pNumberType" minOccurs="0"/>
+      <choice>
+        <element name="individual" type="dotdk-contact:individualType"/>
+        <element name="company" type="dotdk-contact:organizationType"/>
+        <element name="publicOrganization" type="dotdk-contact:organizationType"/>
+        <element name="association" type="dotdk-contact:organizationType"/>
+      </choice>
       <element name="mobilePhone" type="contact:e164StringType" minOccurs="0"/>
       <element name="secondaryEmail" type="eppcom:minTokenType" minOccurs="0"/>
       <element name="management" type="dotdk-contact:managementType" minOccurs="0"/>
-      <element name="soleProprietorship" type="boolean" minOccurs="0"/>
       <element name="contactValidated" type="boolean" minOccurs="0"/>
-      <element name="contactVerification" type="dotdk-contact:contactVerificationType" minOccurs="0"/>
-      <!-- EPP-1944: request for the registrar to update the address of a registrar-managed registrant. -->
+      <element name="contactVerification" type="dotdk-contact:contactVerificationInfoType" minOccurs="0"/>
+      <!-- Request for the registrar to update the address of a registrar-managed registrant. -->
       <element name="updateAddress" type="dotdk-contact:updateAddressType" minOccurs="0"/>
-      <!-- EPP-1957: which details of a registrar-managed registrant are public. -->
+      <!-- Which details of a registrar-managed registrant are public. -->
       <element name="publicStatus" type="dotdk-contact:publicStatusType" minOccurs="0"/>
     </sequence>
   </complexType>
-  <!-- The legacy single-letter values C, P, A and I of 4.x are not valid in 5.0. -->
-  <simpleType name="userType">
-    <restriction base="token">
-      <enumeration value="company"/>
-      <enumeration value="publicOrganization"/>
-      <enumeration value="association"/>
-      <enumeration value="individual"/>
-    </restriction>
-  </simpleType>
+
+  <complexType name="individualType"/>
+
+  <!-- All elements are optional, so the type is used in create, update and infData. -->
+  <complexType name="organizationType">
+    <sequence>
+      <element name="cvr" type="dotdk-contact:cvrType" minOccurs="0"/>
+      <element name="pNumber" type="dotdk-contact:pNumberType" minOccurs="0"/>
+      <element name="ean" type="dotdk-contact:eanType" minOccurs="0"/>
+      <element name="soleProprietorship" type="boolean" minOccurs="0"/>
+    </sequence>
+  </complexType>
+
+  <!-- EAN/GLN location number, 13 digits with a Danish GS1 prefix (570-579). -->
   <simpleType name="eanType">
     <restriction base="token">
-      <maxLength value="30"/>
+      <pattern value="57[0-9]{11}"/>
     </restriction>
   </simpleType>
+
   <simpleType name="cvrType">
     <restriction base="token">
+      <minLength value="1"/>
       <maxLength value="50"/>
     </restriction>
   </simpleType>
+
+  <!-- P-number (production unit number) from the Danish Business Authority, 10 digits. -->
   <simpleType name="pNumberType">
     <restriction base="token">
-      <maxLength value="10"/>
+      <pattern value="1[0-9]{9}"/>
     </restriction>
   </simpleType>
+
   <simpleType name="managementType">
     <restriction base="token">
       <enumeration value="registrar"/>
       <enumeration value="registrant"/>
     </restriction>
   </simpleType>
+
+  <!-- Sent by a client in create and update. The attributes are set by the server, see contactVerificationInfoType. -->
   <complexType name="contactVerificationType">
     <sequence>
       <element name="responsible" type="dotdk-contact:responsibleType" minOccurs="0"/>
-      <element name="verifiedId" type="dotdk-contact:verifiedType" minOccurs="0"/>
-      <element name="verifiedEmail" type="dotdk-contact:verifiedType" minOccurs="0"/>
-      <element name="confirmEmail" type="dotdk-contact:confirmEmailType" minOccurs="0"/>
-      <element name="confirmSecondaryEmail" type="dotdk-contact:confirmEmailType" minOccurs="0"/>
+      <element name="verifiedId" type="boolean" minOccurs="0"/>
+      <element name="verifiedEmail" type="boolean" minOccurs="0"/>
+      <element name="confirmEmail" type="eppcom:minTokenType" minOccurs="0"/>
+      <element name="confirmSecondaryEmail" type="eppcom:minTokenType" minOccurs="0"/>
     </sequence>
   </complexType>
+
+  <!-- Returned by the server in infData, with the state of each verification. -->
+  <complexType name="contactVerificationInfoType">
+    <sequence>
+      <element name="responsible" type="dotdk-contact:responsibleType" minOccurs="0"/>
+      <element name="verifiedId" type="dotdk-contact:verifiedInfoType" minOccurs="0"/>
+      <element name="verifiedEmail" type="dotdk-contact:verifiedInfoType" minOccurs="0"/>
+      <element name="confirmEmail" type="dotdk-contact:confirmEmailInfoType" minOccurs="0"/>
+      <element name="confirmSecondaryEmail" type="dotdk-contact:confirmEmailInfoType" minOccurs="0"/>
+    </sequence>
+  </complexType>
+
   <simpleType name="responsibleType">
     <restriction base="token">
       <enumeration value="registrar"/>
       <enumeration value="registry"/>
     </restriction>
   </simpleType>
-  <complexType name="verifiedType">
+
+  <complexType name="verifiedInfoType">
     <simpleContent>
       <extension base="boolean">
         <attribute name="status" type="dotdk-contact:verificationStatusType" use="optional"/>
@@ -107,7 +145,8 @@
       </extension>
     </simpleContent>
   </complexType>
-  <complexType name="confirmEmailType">
+
+  <complexType name="confirmEmailInfoType">
     <simpleContent>
       <extension base="eppcom:minTokenType">
         <attribute name="status" type="dotdk-contact:verificationStatusType" use="optional"/>
@@ -116,6 +155,7 @@
       </extension>
     </simpleContent>
   </complexType>
+
   <simpleType name="verificationStatusType">
     <restriction base="token">
       <enumeration value="completed"/>
@@ -125,6 +165,7 @@
       <enumeration value="expired"/>
     </restriction>
   </simpleType>
+
   <!-- Open or closed request for the registrar to update the address of a registrar-managed registrant. -->
   <complexType name="updateAddressType">
     <attribute name="status" type="dotdk-contact:updateAddressStatusType" use="required"/>
