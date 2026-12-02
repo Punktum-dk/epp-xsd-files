@@ -146,7 +146,7 @@ Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two script
   - Moved from 4.5: `orderConfirmationToken`, `autoRenew`, `registrantValidated`, `trackingNo`, `authInfo` (attribute `expdate` is now `expDate`) and `riskAssessment` (values are now lower camel case).
   - `vid` is only in `infData`, not in `create` and `update`.
   - Adding `registrantValidated` in `creData`, `suspensionDate` and `waitingListCount` in `infData`, and `riskAssessment` in `creData`, so the create response no longer needs a poll message for it.
-  - `domainAdvisory` is gone. Adding `deletionDate` and `waitingListOffer` in `infData` instead. `waitingListOffer` is empty, and its required `expDate` attribute is when the offer ends. The order is `suspensionDate`, `deletionDate`, `waitingListOffer` and `waitingListCount`.
+  - `domainAdvisory` is gone. Adding `deletionDate` and `waitingListOffer` in `infData` instead. `waitingListOffer` is empty, and its required `expDate` attribute is when the offer ends. Both dates are indicative only. The order is `suspensionDate`, `deletionDate`, `waitingListOffer` and `waitingListCount`.
   - `infData` has at most one `authInfo` for each `op`, and at most 2 in total.
   - Booleans are `xs:boolean`, so `true`, `false`, `1` and `0` are valid.
 - Required text elements and `authInfo` may not be empty.

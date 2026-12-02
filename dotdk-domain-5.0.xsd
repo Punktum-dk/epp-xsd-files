@@ -48,7 +48,7 @@
       <element name="vid" type="boolean" minOccurs="0"/>
       <!-- At most one authInfo for each op, see the unique constraint on infData. -->
       <element name="authInfo" type="dotdk-domain:authInfoType" minOccurs="0" maxOccurs="2"/>
-      <!-- The actual suspension date, which no longer follows exDate. -->
+      <!-- Expected suspension date, which no longer follows exDate. Indicative only. -->
       <element name="suspensionDate" type="dateTime" minOccurs="0"/>
       <!-- Expected deletion date during the redemption period. Indicative only. -->
       <element name="deletionDate" type="dateTime" minOccurs="0"/>
