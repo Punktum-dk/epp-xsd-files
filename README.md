@@ -139,6 +139,7 @@ Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two script
   - `mobilePhone` has no `x` attribute (PM-714 is undecided for `voice` and `fax`, which belong to RFC 5733).
 - Domain (`dotdk-domain-5.0`), with the wrappers `create`, `transfer`, `update`, `creData` and `infData`:
   - `orderConfirmationToken` is required in `create` and in the new `transfer` wrapper (PM-1481). The XSD cannot require the wrapper itself, so the service must reject a command without it.
+  - `orderConfirmationToken` is optional in `update`, and the service requires it when the registrant changes, as in 4.x. The token says that the registrant has accepted the terms. See `xml/v5/update_domain_change_registrant_with_token.xml`.
   - Moved from 4.5: `orderConfirmationToken`, `autoRenew`, `vid`, `registrantValidated`, `domainAdvisory`, `trackingNo`, `authInfo` (attribute `expdate` is now `expDate`) and `riskAssessment` (values are now lower camel case).
   - Adding `suspensionDate` in `infData` (PM-1633) and `waitingListCount` in `infData` (EPP-1688).
   - Adding `riskAssessment` in `creData` (PM-1364), so the create response no longer needs a poll message for it.

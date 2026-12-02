@@ -28,8 +28,5 @@ These examples are made from a valid v4 example with one change, converted to v5
 | `info_domain_response_with_tracking_no.xml` | `trackingNo` is only allowed in `dotdk-domain:creData`, not in `infData` | `dkhm:trackingNo` is allowed in any extension |
 | `update_contact_with_management.xml` | `management` is only allowed in `dotdk-contact:create` and `infData`, not in `update` | `dkhm:management` is allowed in any extension |
 | `update_contact_with_pnumber.xml` | `pNumber` is only allowed in `dotdk-contact:create` and `infData`, not in `update` | `dkhm:pnumber` is allowed in any extension |
-| `update_domain_with_order_confirmation_token.xml` | `dotdk-domain:update` has no `orderConfirmationToken` | Sent when changing the registrant, see `xml/v4/update_domain_change_registrant_with_token.xml` |
-
-`update_domain_with_order_confirmation_token.xml` documents an open question: if `dotdk-domain:update` gets an `orderConfirmationToken`, the example validates and must move out of this folder.
 
 Elements that were removed in 5.0 (`authInfoExDate`, `delDate`, `domain_confirmed`, `url`, `contact` and the `withdraw` command) have no examples here, as they have no 5.0 name to convert to. `bin/convert-example.pl` stops with an error for them.

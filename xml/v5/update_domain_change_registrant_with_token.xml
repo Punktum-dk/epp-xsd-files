@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Rejected by the XSD: orderConfirmationToken is not allowed in dotdk-domain:update, v4 sends it when changing the registrant. Converted from a valid v4 example. -->
 <epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
   <command>
     <update>

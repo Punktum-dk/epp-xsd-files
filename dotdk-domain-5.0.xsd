@@ -28,6 +28,8 @@
   </complexType>
   <complexType name="updateType">
     <sequence>
+      <!-- EPP-1965: required by the service when the registrant changes (the new registrant accepts the terms), as in 4.x. -->
+      <element name="orderConfirmationToken" type="token" minOccurs="0"/>
       <element name="autoRenew" type="boolean" minOccurs="0"/>
       <element name="vid" type="boolean" minOccurs="0"/>
     </sequence>
