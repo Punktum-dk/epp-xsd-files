@@ -56,8 +56,8 @@ my @examples = (
     'v4/poll_domain_suspended.xml'              => [poll => qr/has been suspended, as the domain was cancelled/],
 );
 
-# v4 examples without a v5 counterpart (dotdk-domain:update has no orderConfirmationToken)
-my %v4_only = map { $_ => 1 } qw(v4/update_domain_change_registrant_with_token.xml);
+# v4 examples without a v5 counterpart (none at the moment)
+my %v4_only = map { $_ => 1 } qw();
 
 my @readme = blocks('README.md');
 my @poll   = blocks('Poll-Message-Reference-Guide.md');

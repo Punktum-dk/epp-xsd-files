@@ -17,7 +17,7 @@
     </create>
     <extension>
       <dotdk-domain:create xmlns:dotdk-domain="urn:dotdk:params:xml:ns:dotdk-domain-5.0">
-        <dotdk-domain:orderConfirmationToken>testtoken</dotdk-domain:orderConfirmationToken>
+        <dotdk-domain:orderConfirmationToken>1753707224</dotdk-domain:orderConfirmationToken>
         <dotdk-domain:autoRenew>false</dotdk-domain:autoRenew>
       </dotdk-domain:create>
     </extension>
