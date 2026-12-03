@@ -4,15 +4,16 @@ on: [push, pull_request]
 jobs:
   build:
     name: prove
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v4
-    - uses: shogo82148/actions-setup-perl@v1
-      with:
-        perl-version: '5.38'
+    - uses: actions/checkout@v5
+    # The system perl with the modules of cpanfile from Ubuntu (keep the two lists in step)
     - name: Install dependencies
       run: |
-        sudo apt-get update -y && sudo apt-get install -y libxml2-dev
-        cpanm --notest --quiet --installdeps .
+        sudo apt-get update -y
+        sudo apt-get install -y --no-install-recommends \
+          libhttp-message-perl libjson-perl libnet-idn-encode-perl libparams-validate-perl \
+          libsub-override-perl libsyntax-keyword-try-perl libtest-class-perl libtest-deep-perl \
+          libtest-exception-perl libxml-libxml-perl libxml-twig-perl
     - name: prove
-      run: prove -r t
+      run: /usr/bin/prove -r t
