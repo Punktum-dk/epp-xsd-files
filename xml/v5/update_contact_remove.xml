@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- An empty mobilePhone, secondaryEmail, ean or pNumber removes the value, as an empty contact:voice or contact:fax does. -->
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ietf:params:xml:ns:epp-1.0 epp-1.0.xsd">
+  <command>
+    <update>
+      <contact:update xmlns:contact="urn:ietf:params:xml:ns:contact-1.0">
+        <contact:id>USER22-DK</contact:id>
+        <contact:chg>
+          <contact:fax/>
+        </contact:chg>
+      </contact:update>
+    </update>
+    <extension>
+      <dotdk-contact:update xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0">
+        <dotdk-contact:company>
+          <dotdk-contact:pNumber/>
+          <dotdk-contact:ean/>
+        </dotdk-contact:company>
+        <dotdk-contact:mobilePhone/>
+        <dotdk-contact:secondaryEmail/>
+      </dotdk-contact:update>
+    </extension>
+    <clTRID>8d3b52fe6bb08886eed71e66aeebf62a</clTRID>
+  </command>
+</epp>

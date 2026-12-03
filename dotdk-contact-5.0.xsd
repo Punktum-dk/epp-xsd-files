@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0" xmlns:contact="urn:ietf:params:xml:ns:contact-1.0" xmlns:eppcom="urn:ietf:params:xml:ns:eppcom-1.0" targetNamespace="urn:dotdk:params:xml:ns:dotdk-contact-5.0" elementFormDefault="qualified">
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:dotdk-contact="urn:dotdk:params:xml:ns:dotdk-contact-5.0" xmlns:contact="urn:ietf:params:xml:ns:contact-1.0" xmlns:eppcom="urn:ietf:params:xml:ns:eppcom-1.0" targetNamespace="urn:dotdk:params:xml:ns:dotdk-contact-5.0" elementFormDefault="qualified" version="5.0">
   <import namespace="urn:ietf:params:xml:ns:eppcom-1.0" schemaLocation="eppcom-1.0.xsd"/>
   <import namespace="urn:ietf:params:xml:ns:contact-1.0" schemaLocation="contact-1.0.xsd"/>
   <annotation>
@@ -24,7 +24,7 @@
         <element name="association" type="dotdk-contact:organizationType"/>
       </choice>
       <element name="mobilePhone" type="contact:e164StringType" minOccurs="0"/>
-      <element name="secondaryEmail" type="eppcom:minTokenType" minOccurs="0"/>
+      <element name="secondaryEmail" type="dotdk-contact:secondaryEmailType" minOccurs="0"/>
       <element name="management" type="dotdk-contact:managementType" minOccurs="0"/>
       <element name="contactVerification" type="dotdk-contact:contactVerificationType" minOccurs="0"/>
     </sequence>
@@ -33,6 +33,8 @@
   <!--
     The type of a contact cannot be changed, so update has no individual. To change the details of an
     organization, send the element for its existing type.
+    An empty mobilePhone, secondaryEmail, ean or pNumber removes the value, as an empty contact:voice and
+    contact:fax do in contact:chg (RFC 5733). The server rejects empty values in create.
   -->
   <complexType name="updateType">
     <sequence>
@@ -42,7 +44,7 @@
         <element name="association" type="dotdk-contact:organizationType"/>
       </choice>
       <element name="mobilePhone" type="contact:e164StringType" minOccurs="0"/>
-      <element name="secondaryEmail" type="eppcom:minTokenType" minOccurs="0"/>
+      <element name="secondaryEmail" type="dotdk-contact:secondaryEmailType" minOccurs="0"/>
       <element name="contactVerification" type="dotdk-contact:contactVerificationType" minOccurs="0"/>
     </sequence>
   </complexType>
@@ -56,7 +58,7 @@
         <element name="association" type="dotdk-contact:organizationType"/>
       </choice>
       <element name="mobilePhone" type="contact:e164StringType" minOccurs="0"/>
-      <element name="secondaryEmail" type="eppcom:minTokenType" minOccurs="0"/>
+      <element name="secondaryEmail" type="dotdk-contact:secondaryEmailType" minOccurs="0"/>
       <element name="management" type="dotdk-contact:managementType" minOccurs="0"/>
       <element name="contactValidated" type="boolean" minOccurs="0"/>
       <element name="contactVerification" type="dotdk-contact:contactVerificationInfoType" minOccurs="0"/>
@@ -79,10 +81,10 @@
     </sequence>
   </complexType>
 
-  <!-- EAN/GLN location number, 13 digits with a Danish GS1 prefix (570-579). -->
+  <!-- EAN/GLN location number, 13 digits with a Danish GS1 prefix (570-579). Empty removes it in update. -->
   <simpleType name="eanType">
     <restriction base="token">
-      <pattern value="57[0-9]{11}"/>
+      <pattern value="(57[0-9]{11})?"/>
     </restriction>
   </simpleType>
 
@@ -93,11 +95,16 @@
     </restriction>
   </simpleType>
 
-  <!-- P-number (production unit number) from the Danish Business Authority, 10 digits. -->
+  <!-- P-number (production unit number) from the Danish Business Authority, 10 digits. Empty removes it in update. -->
   <simpleType name="pNumberType">
     <restriction base="token">
-      <pattern value="1[0-9]{9}"/>
+      <pattern value="(1[0-9]{9})?"/>
     </restriction>
+  </simpleType>
+
+  <!-- An e-mail address. Empty removes it in update. -->
+  <simpleType name="secondaryEmailType">
+    <restriction base="token"/>
   </simpleType>
 
   <simpleType name="managementType">
