@@ -123,6 +123,8 @@ Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two script
 - `bin/convert-example.pl --to v5 xml/v4/file.xml > xml/v5/file.xml` converts an example between the `dkhm` 4.5 extensions and the `dotdk` 5.0 extensions (`--to v4` the other way)
 - `bin/import-spec-examples.pl` copies the examples it lists from the [EPP service specification][DKHMEPPSPEC] (`../epp-service-specification`, `origin/master` by default) into `xml/rfc` and `xml/v4`, and converts the v4 ones to `xml/v5` (except the ones with `domainAdvisory`, whose v5 examples are kept by hand)
 
+To check a single file, `bin/validate.pl xml/v5/file.xml` validates against `epp.xsd` (`--schema` for another schema, `-` for standard input, f.ex. `bin/convert-example.pl --to v5 xml/v4/file.xml | bin/validate.pl -`). The scripts need `XML::LibXML`.
+
 <a id="xsd-history"></a>
 ## XSD History
 
