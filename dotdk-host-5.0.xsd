@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:dotdk-host="urn:dotdk:params:xml:ns:dotdk-host-5.0" xmlns:eppcom="urn:ietf:params:xml:ns:eppcom-1.0" targetNamespace="urn:dotdk:params:xml:ns:dotdk-host-5.0" elementFormDefault="qualified">
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:dotdk-host="urn:dotdk:params:xml:ns:dotdk-host-5.0" xmlns:eppcom="urn:ietf:params:xml:ns:eppcom-1.0" targetNamespace="urn:dotdk:params:xml:ns:dotdk-host-5.0" elementFormDefault="qualified" version="5.0">
   <import namespace="urn:ietf:params:xml:ns:eppcom-1.0" schemaLocation="eppcom-1.0.xsd"/>
   <annotation>
     <documentation>dotdk host extension v5.0. DRAFT: unreleased and subject to change without notice.</documentation>

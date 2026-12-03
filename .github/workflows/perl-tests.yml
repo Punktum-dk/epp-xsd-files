@@ -1,0 +1,18 @@
+name: Perl tests
+on: [push, pull_request]
+
+jobs:
+  build:
+    name: prove
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: shogo82148/actions-setup-perl@v1
+      with:
+        perl-version: '5.38'
+    - name: Install dependencies
+      run: |
+        sudo apt-get update -y && sudo apt-get install -y libxml2-dev
+        cpanm --notest --quiet --installdeps .
+    - name: prove
+      run: prove -r t

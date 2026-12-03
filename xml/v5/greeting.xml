@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  The greeting announces 4.x and 5.0 while both are in use. A client lists the extURIs of one version at
+  login (see login_loginSec.xml); the dotdk 5.0 extURIs make a 5.0 session.
+-->
+<epp xmlns="urn:ietf:params:xml:ns:epp-1.0">
+  <greeting>
+    <svID>DK Hostmaster EPP Service</svID>
+    <svDate>2026-12-03T10:00:00.0Z</svDate>
+    <svcMenu>
+      <version>1.0</version>
+      <lang>en</lang>
+      <objURI>urn:ietf:params:xml:ns:host-1.0</objURI>
+      <objURI>urn:ietf:params:xml:ns:domain-1.0</objURI>
+      <objURI>urn:ietf:params:xml:ns:contact-1.0</objURI>
+      <objURI>http://www.verisign.com/epp/balance-1.0</objURI>
+      <svcExtension>
+        <extURI>urn:ietf:params:xml:ns:secDNS-1.1</extURI>
+        <extURI>urn:dkhm:params:xml:ns:dkhm-4.4</extURI>
+        <extURI>urn:dkhm:params:xml:ns:dkhm-4.5</extURI>
+        <extURI>urn:dkhm:params:xml:ns:dkhm-domain-4.4</extURI>
+        <extURI>urn:dotdk:params:xml:ns:dotdk-contact-5.0</extURI>
+        <extURI>urn:dotdk:params:xml:ns:dotdk-domain-5.0</extURI>
+        <extURI>urn:dotdk:params:xml:ns:dotdk-host-5.0</extURI>
+        <extURI>urn:ietf:params:xml:ns:epp:loginSec-1.0</extURI>
+      </svcExtension>
+    </svcMenu>
+    <dcp>
+      <access><personalAndOther/></access>
+      <statement>
+        <purpose><admin/><prov/></purpose>
+        <recipient><other/><unrelated/></recipient>
+        <retention><legal/></retention>
+      </statement>
+    </dcp>
+  </greeting>
+</epp>

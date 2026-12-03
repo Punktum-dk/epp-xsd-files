@@ -14,6 +14,10 @@
         <objURI>urn:ietf:params:xml:ns:contact-1.0</objURI>
         <objURI>urn:ietf:params:xml:ns:host-1.0</objURI>
         <svcExtension>
+          <extURI>urn:ietf:params:xml:ns:secDNS-1.1</extURI>
+          <extURI>urn:dotdk:params:xml:ns:dotdk-contact-5.0</extURI>
+          <extURI>urn:dotdk:params:xml:ns:dotdk-domain-5.0</extURI>
+          <extURI>urn:dotdk:params:xml:ns:dotdk-host-5.0</extURI>
           <extURI>urn:ietf:params:xml:ns:epp:loginSec-1.0</extURI>
         </svcExtension>
       </svcs>

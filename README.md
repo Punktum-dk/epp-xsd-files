@@ -2,8 +2,9 @@
 
 # XSD files for the Punktum dk EPP service
 
-![Markdownlint Action status badge](https://github.com/DK-Hostmaster/epp-xsd-files/workflows/Markdownlint%20Action/badge.svg)
-![XMLlint Action status badge](https://github.com/DK-Hostmaster/epp-xsd-files/workflows/XMLlint%20Action/badge.svg)
+![Markdownlint Action status badge](https://github.com/Punktum-dk/epp-xsd-files/workflows/Markdownlint%20Action/badge.svg)
+![XMLlint Action status badge](https://github.com/Punktum-dk/epp-xsd-files/workflows/XMLlint%20Action/badge.svg)
+![Perl tests status badge](https://github.com/Punktum-dk/epp-xsd-files/workflows/Perl%20tests/badge.svg)
 
 ## Table of Contents
 
@@ -132,6 +133,14 @@ Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two script
 - Extensions are grouped by EPP object, one namespace per object, starting with `dotdk-contact-5.0`.
 - The names are `dotdk` and not `dkhm`, so the namespaces are `urn:dotdk:params:xml:ns:dotdk-contact-5.0` and so on. 4.x is unchanged.
 - Examples are in `xml/v5`, and the ones in `xml/v5/fail` must be rejected by the XSD. [`xml/v5/fail/README.md`](xml/v5/fail/README.md) describes why each of them must fail.
+- The server announces both 4.x and 5.0 in the greeting (`xml/v5/greeting.xml`). A 5.0 client lists these `extURI`s at login (`xml/v5/login_loginSec.xml`), and they make it a 5.0 session:
+  - `urn:dotdk:params:xml:ns:dotdk-contact-5.0`
+  - `urn:dotdk:params:xml:ns:dotdk-domain-5.0`
+  - `urn:dotdk:params:xml:ns:dotdk-host-5.0`
+  - optionally `urn:ietf:params:xml:ns:secDNS-1.1` and `urn:ietf:params:xml:ns:epp:loginSec-1.0`
+
+  [RFC:5730] lets the server use only the extensions the client listed, so a 5.0 client must list them. 4.x and 5.0 cannot be mixed in a session. `urn:dotdk:params:xml:ns:dotdk-5.0` (`dotdk-5.0.xsd`) is not an `extURI`, only a version marker for the aggregate schema.
+- The schemas have `version="5.0"`.
 - Contact (`dotdk-contact-5.0`):
   - Adding `dotdk-contact:updateAddress` in `infData`, with the attributes `status` (`pending`, `completed` or `expired`) and `expDate`. It replaces the 4.6 draft `update_address`.
   - Adding `dotdk-contact:publicStatus` in `infData`, with `publicAddress`, `publicPhone` and `publicEmail`.
@@ -139,6 +148,7 @@ Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two script
   - `userType` is replaced by a choice of one element named after the type: `individual`, `company`, `publicOrganization` or `association`. `create` and `infData` require one of them. `update` allows `company`, `publicOrganization` and `association`, and not `individual`, as the type of an individual cannot change.
   - `company`, `publicOrganization` and `association` share `organizationType` with the optional elements `cvr`, `pNumber`, `ean` and `soleProprietorship`. `individual` has none, so a sole proprietorship is a `company` with `soleProprietorship` set to `true`. `cvr`, `pNumber` and `ean` can be changed in `update`.
   - `ean` must be 13 digits starting with `57`, and `pNumber` 10 digits starting with `1`.
+  - An empty `mobilePhone`, `secondaryEmail`, `ean` or `pNumber` in `update` removes the value, as an empty `contact:voice` or `contact:fax` does in [RFC:5733]. The service rejects empty values in `create`. Removing `secondaryEmail` needs no e-mail confirmation. See `xml/v5/update_contact_remove.xml`.
   - `contactVerification` in `create` and `update` has no `status`, `responsible` or `expDate` attributes, as only the server sets them. They are in `infData`.
   - `mobilePhone` has no `x` attribute (`voice` and `fax` belong to RFC 5733 and are undecided).
 - Domain (`dotdk-domain-5.0`), with the wrappers `create`, `update`, `creData` and `infData`. There is no `transfer` wrapper, so a transfer uses only the RFC 5731 elements and `authInfo`:
@@ -179,7 +189,7 @@ Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two script
 ### 4.2
 
 - EPP Service version 4.0.0
-- Addressing a minor issue of XML invalid namespace references [#20](https://github.com/DK-Hostmaster/epp-xsd-files/issues/20)
+- Addressing a minor issue of XML invalid namespace references [#20](https://github.com/Punktum-dk/epp-xsd-files/issues/20)
 
 <a id="41"></a>
 ### 4.1
@@ -328,5 +338,5 @@ Most examples exist in both `xml/v4` and `xml/v5` with the same name. Two script
 [RFC:8807]: https://tools.ietf.org/html/rfc8807
 [VeriSignEppBalance]: https://www.verisign.com/assets/epp-sdk/verisign_epp-extension_balance_v01.html
 [xmllint]: http://xmlsoft.org/xmllint.html
-[DKHMEPPSPEC]: https://github.com/DK-Hostmaster/epp-service-specification
-[DKHMEPPWIKI]: https://github.com/DK-Hostmaster/epp-service-specification/wiki
+[DKHMEPPSPEC]: https://github.com/Punktum-dk/epp-service-specification
+[DKHMEPPWIKI]: https://github.com/Punktum-dk/epp-service-specification/wiki

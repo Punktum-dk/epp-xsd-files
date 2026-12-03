@@ -14,7 +14,7 @@
           <dotdk-contact:verifiedId>true</dotdk-contact:verifiedId>
           <dotdk-contact:verifiedEmail>true</dotdk-contact:verifiedEmail>
           <dotdk-contact:confirmEmail>em@il.tld</dotdk-contact:confirmEmail>
-          <dotdk-contact:confirmSecondaryEmail>test</dotdk-contact:confirmSecondaryEmail>
+          <dotdk-contact:confirmSecondaryEmail>second@example.dk</dotdk-contact:confirmSecondaryEmail>
         </dotdk-contact:contactVerification>
       </dotdk-contact:update>
     </extension>
